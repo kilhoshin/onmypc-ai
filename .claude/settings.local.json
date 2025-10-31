@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(tree:*)",
+      "Bash(npm install:*)",
+      "Bash(npm start)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(curl:*)",
+      "Bash(del \"src\\components\\AIWarningBanner.jsx\")",
+      "Bash(npm uninstall:*)",
+      "Bash(npm run build:win:*)",
+      "Bash(cross-env CSC_IDENTITY_AUTO_DISCOVERY=false npm run build:win:*)",
+      "Bash(set CSC_IDENTITY_AUTO_DISCOVERY=false)",
+      "Bash(npx electron-packager:*)",
+      "Bash(npx png-to-ico:*)",
+      "Bash(build/icon.ico)",
+      "Bash(node convert-icon.js:*)",
+      "Bash(node convert-icon.mjs:*)",
+      "Bash(npx rcedit:*)",
+      "Bash(node:*)",
+      "Bash(\"D:\\dev\\ClaudeCode\\OnMyPC_AI\\node_modules\\rcedit\\bin\\rcedit.exe\":*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

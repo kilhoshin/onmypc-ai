@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnMyPC AI - Simple Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 20px;
+            background: white;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0284c7;
+        }
+        .instructions {
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h1>OnMyPC AI - Simple Icon Generator</h1>
+        <p>This page generates a simple placeholder icon for your app. For a professional icon, use a graphics editor like Figma or Canva.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+            <li>Click "Generate Icon" below</li>
+            <li>Right-click the generated image and "Save Image As"</li>
+            <li>Save as <code>icon.png</code> in this <code>build/</code> folder</li>
+            <li>Convert to other formats using online tools</li>
+        </ol>
+    </div>
+
+    <canvas id="iconCanvas" width="512" height="512"></canvas>
+    <button onclick="generateIcon()">Generate Icon</button>
+    <button onclick="downloadIcon()">Download PNG</button>
+
+    <script>
+        function generateIcon() {
+            const canvas = document.getElementById('iconCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Clear canvas
+            ctx.clearRect(0, 0, 512, 512);
+
+            // Gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 512, 512);
+            gradient.addColorStop(0, '#0ea5e9');
+            gradient.addColorStop(1, '#0369a1');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Computer/PC shape
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillRect(80, 120, 352, 240);
+            ctx.fillRect(200, 360, 112, 20);
+            ctx.fillRect(150, 380, 212, 40);
+
+            // Screen border
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(80, 120, 352, 240);
+
+            // AI brain/circuit pattern
+            ctx.strokeStyle = 'rgba(3, 105, 161, 0.8)';
+            ctx.lineWidth = 4;
+
+            // Circuit nodes
+            const nodes = [
+                {x: 150, y: 180}, {x: 256, y: 180}, {x: 362, y: 180},
+                {x: 150, y: 240}, {x: 256, y: 240}, {x: 362, y: 240},
+                {x: 150, y: 300}, {x: 256, y: 300}, {x: 362, y: 300}
+            ];
+
+            // Draw connections
+            ctx.beginPath();
+            nodes.forEach((node, i) => {
+                if (i > 0) {
+                    ctx.moveTo(nodes[i-1].x, nodes[i-1].y);
+                    ctx.lineTo(node.x, node.y);
+                }
+            });
+            ctx.stroke();
+
+            // Draw nodes
+            ctx.fillStyle = '#0284c7';
+            nodes.forEach(node => {
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, 8, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Text "AI"
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.font = 'bold 120px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('AI', 256, 240);
+
+            // Lock icon (privacy emphasis)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillRect(400, 320, 30, 30);
+            ctx.beginPath();
+            ctx.arc(415, 320, 12, Math.PI, 0, true);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.stroke();
+        }
+
+        function downloadIcon() {
+            const canvas = document.getElementById('iconCanvas');
+            const link = document.createElement('a');
+            link.download = 'icon.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Generate on load
+        window.onload = generateIcon;
+    </script>
+</body>
+</html>
